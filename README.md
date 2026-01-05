@@ -2,5 +2,5 @@
 
 This repository contains a note resolving Bloom's Erdős Problems #1044.
 
-- PDF: `On_Erdos_Problem_1044.pdf`
-- LaTeX source: `On_Erdos_Problem_1044.tex`
+- PDF: `On_Erdős_Problem_1044.pdf`
+- LaTeX source: `On_Erdős_Problem_1044.tex`
