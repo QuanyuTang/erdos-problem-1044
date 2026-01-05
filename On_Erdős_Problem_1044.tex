@@ -1,0 +1,720 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc, positioning}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{bbm}
+\usepackage{enumitem} 
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18} 
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{doi}
+\usepackage{float} 
+\addtolength{\hoffset}{-1.5cm}\addtolength{\textwidth}{3cm}
+\addtolength{\voffset}{-1cm}\addtolength{\textheight}{2cm}
+
+\usepackage{bookmark}
+\usepackage{hyperref}
+\hypersetup{pdfstartview={FitH}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{| #1 |}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\tr}{\operatorname{Tr}}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\length}{\mathrm{length}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Res}{\mathrm{Res}}
+
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{claim}{Claim}
+\newtheorem{ques}[thm]{Question}
+\newtheorem{prob}[thm]{Problem}
+\newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{exm}[thm]{Example}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\taufunc}{\tau}
+\newcommand{\omegap}{\omega}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\R}{\mathbb{R}}        % real numbers
+\newcommand{\E}{\mathbb{E}}        % expectation
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Var}{\mathrm{Var}}    % variance
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\PP}{\mathbb{P}}     % probability
+\newcommand{\eps}{\varepsilon}     % epsilon
+\newcommand{\ind}{\mathbf{1}}      % indicator function
+\newcommand{\seq}[1]{\left(#1\right)} % sequence
+\makeatother
+
+
+\begin{document}
+
+\title{On Erd\H{o}s Problem \#1044}
+
+\author[Q.~Tang]{Quanyu Tang}
+\address{School of Mathematics and Statistics, Xi'an Jiaotong University, Xi'an 710049, P. R. China}
+\email{tang\_quanyu@163.com}
+
+\date{\today}
+
+
+
+
+
+
+
+% \subjclass[2020]{xxx}
+
+% \keywords{xxx}
+
+\begin{abstract}
+We resolve Problem~\#1044 on Bloom's \emph{Erd\H{o}s Problems} website.
+For monic polynomials $f(z)=\prod_{j=1}^n(z-z_j)$ with $|z_j|\le 1$, writing $\Omega(f)=\{z\in\mathbb C:\ |f(z)|<1\}$ and letting $\Lambda(f)$ be the maximum boundary length among the connected components of $\Omega(f)$, we prove that $\inf_f \Lambda(f)=2$.
+We also discuss a variant of the problem and record partial results.
+\end{abstract}
+
+
+
+
+\maketitle
+
+
+
+
+\section{Introduction}
+
+In~\cite[Problem~11]{EHP58}, Erd\H{o}s, Herzog, and Piranian posed the following question, which also appears as Problem~\#1044 on Bloom's Erd\H{o}s Problems website~\cite{EP}.
+
+\begin{prob}[\cite{EHP58}]\label{prob:problem1}
+Let $f(z)=\prod_{i=1}^n(z-z_i)\in\mathbb{C}[x]$ where $\lvert z_i\rvert\leq 1$ for all $i$. If $\Lambda(f)$ is the maximum of the lengths of the boundaries of the connected components of\[\{ z: \lvert f(z)\rvert<1\}\]then determine the infimum of $\Lambda(f)$.
+\end{prob}
+
+\subsection{Setup}
+
+Throughout, let
+\[
+f(z)=\prod_{i=1}^n (z-z_i),\qquad |z_i|\le 1,
+\]
+and set
+\[
+\Omega(f):=\{z\in\mathbb C:\ |f(z)|<1\}.
+\]
+Write the connected components of $\Omega(f)$ as $\Omega_1,\dots,\Omega_m$, and define
+\[
+\Lambda(f):=\max_{1\le j\le m}\ \length(\partial\Omega_j),
+\]
+where $\length$ denotes the arc-length (equivalently, the one-dimensional Hausdorff measure) of the boundary.
+
+We will use two infima, corresponding to whether the degree is allowed to vary.  Let
+\[
+\lambda:=\inf_f \Lambda(f)
+\]
+denote the infimum taken over all degrees $n\ge 1$ and all monic polynomials $f$ whose zeros lie in $\overline{\mathbb D}$, and for each fixed $n\ge 1$ let
+\[
+\lambda_n:=\inf_{\deg f=n}\Lambda(f)
+\]
+denote the analogous infimum restricted to monic polynomials of degree $n$ with zeros in $\overline{\mathbb D}$.
+
+Accordingly, one may consider the following two versions of Problem~\ref{prob:problem1} (Version~1 is the formulation in~\cite{EHP58}):
+
+\begin{prob}[Version~1]\label{prob:version1}
+Determine $\lambda=\inf_f \Lambda(f)$.
+\end{prob}
+
+\begin{prob}[Version~2]\label{prob:version2}
+For each fixed integer $n\ge 1$, determine $\lambda_n=\inf_{\deg f=n}\Lambda(f)$.
+\end{prob}
+
+In this note we settle Problem~\ref{prob:version1}, i.e.\ the original formulation of Erd\H{o}s, Herzog, and Piranian~\cite{EHP58}.  We also investigate Problem~\ref{prob:version2}: we determine $\lambda_n$ for $n=1,2$, and discuss the case $n=3$.
+
+\noindent\textbf{Organisation of the note.}
+In Section~\ref{sec:model1} we prove that $\inf_f \Lambda(f)\le 2$.
+In Sections~\ref{sec:special} and~\ref{sec:problem1} we prove the matching lower bound $\inf_f \Lambda(f)\ge 2$, and hence resolve Problem~\ref{prob:version1}.
+In Section~\ref{sec:problem2_v1} we discuss Problem~\ref{prob:version2} and some partial progress.
+Finally, Appendix~\ref{sec:problem2_v2} contains an unfinished argument toward Problem~\ref{prob:version2}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{The model polynomial $f(z)=z^n-1$}\label{sec:model1}
+
+Let $B(x,y)$ and $\Gamma(s)$ denote the classical Beta and Gamma functions, defined
+for $x,y>0$ and $\Re(s)>0$ by
+\[
+B(x,y):=\int_0^1 t^{x-1}(1-t)^{y-1}\,dt,
+\qquad
+\Gamma(s):=\int_0^\infty t^{s-1}e^{-t}\,dt,
+\]and related by the identity $B(x,y)=\Gamma(x)\Gamma(y)/\Gamma(x+y)$.
+
+The following explicit formula for the lemniscate of $z^n-1$ is classical and may
+be found, for instance, in \cite[Eq.~(1.1)]{Tao25}.
+
+\begin{prop}\label{prop:model_v1}
+Let $f_n(z)=z^n-1$ with $n\ge 1$. Then $\Omega(f_n)$ has exactly $n$ congruent connected components, and each component has boundary length
+\[
+\Lambda(z^n-1)=\frac{2^{1/n}}{n} B \left(\frac12,\frac1{2n}\right):=L_n.\]
+\end{prop}
+
+As a direct consequence of Proposition~\ref{prop:model_v1}, we obtain the following upper bound for $\inf_{f}\Lambda(f)$.
+\begin{thm}\label{thm:inf_upper_bound1}
+$\inf_{f}\Lambda(f) \leq 2$.
+\end{thm}
+\begin{proof}Let $f_n(z)=z^n-1$ with $n\ge 1$. Then by Proposition~\ref{prop:model_v1}, we know that\[
+\inf_{f}\Lambda(f) \leq \inf_{n}\Lambda(f_n) = \inf_{n}\frac{2^{1/n}}{n} B \left(\frac12,\frac1{2n}\right)=2.
+\qedhere\]\end{proof}
+
+
+
+\section{A special case}\label{sec:special}
+
+For a set $E\subset\mathbb C$ write
+\[
+\operatorname{diam}(E):=\sup\{|z-w|:\ z,w\in E\}.
+\]We first establish a lemma.
+\begin{lem}\label{lem:length-ge-2diam}
+Let $\Gamma\subset\mathbb C$ be the image of a rectifiable closed curve
+$\gamma:[0,L]\to\mathbb C$ with $\gamma(0)=\gamma(L)$. Then
+\[
+\mathrm{length}(\Gamma) \ge 2 \operatorname{diam}(\Gamma).
+\]
+\end{lem}
+
+\begin{proof}
+Choose $s,t\in[0,L]$ such that $|\gamma(s)-\gamma(t)|=\operatorname{diam}(\Gamma)$.
+Let $\Gamma_1=\gamma([s,t])$ and $\Gamma_2=\gamma([t,L])\cup\gamma([0,s])$.
+Then $\Gamma=\Gamma_1\cup\Gamma_2$ and each $\Gamma_j$ is a rectifiable curve
+joining $\gamma(s)$ to $\gamma(t)$, hence
+\[
+\mathrm{length}(\Gamma_j) \ge |\gamma(s)-\gamma(t)|=\operatorname{diam}(\Gamma)
+\qquad (j=1,2).
+\]
+Therefore $\mathrm{length}(\Gamma)=\mathrm{length}(\Gamma_1)+\mathrm{length}(\Gamma_2)\ge 2 \operatorname{diam}(\Gamma)$.
+\end{proof}
+
+
+
+
+
+
+
+\begin{thm}\label{thm:Lambda_ge_2_unitcircle}
+Let $f$ be a monic polynomial of degree $n\ge 1$ of the form
+\[
+f(z)=\prod_{k=1}^n (z-z_k),\qquad |z_k|=1\ \ (1\le k\le n).
+\]Then $\Lambda(f)\ge 2$.
+
+\end{thm}
+
+\begin{proof}
+Since $|z_k|=1$ for all $k$, we have
+\[
+|f(0)|=\prod_{k=1}^n |z_k|=1,
+\]
+so $0\in\{|f|=1\}$.
+
+
+
+Because $f(0)\neq 0$, the function $u(z):=\log|f(z)|$ is harmonic in a neighbourhood of $0$ and satisfies $u(0)=0$.
+If there were $r>0$ such that $u\ge 0$ on the disc $D(0,r)$, then $u$ would attain an interior minimum at $0$; by the minimum principle for harmonic functions, $u$ would be constant on $D(0,r)$, hence $|f|\equiv 1$ on $D(0,r)$, forcing $f$ to be constant, a contradiction.
+Therefore every neighbourhood of $0$ contains points where $u<0$, i.e.\ points where $|f|<1$, and hence
+\[
+0\in \partial \Omega(f).
+\]
+Let $\Omega$ be the connected component of $\Omega(f)$ whose boundary contains $0$; then $0\in\partial\Omega$.
+
+
+
+We claim that $\Omega$ contains at least one zero of $f$.
+Indeed, if $\Omega$ contained no zeros, then $u=\log|f|$ would be harmonic on $\Omega$ and extend continuously to $\partial\Omega$ with boundary values $u|_{\partial\Omega}=0$ (since $\partial\Omega\subset\{|f|=1\}$). The maximum principle would give $u\equiv 0$ on $\Omega$, contradicting $|f|<1$ on $\Omega$.
+Thus $\Omega$ contains some zero $z_j$ with $|z_j|=1$.
+
+Since $\Omega$ is open and contains $z_j$ on the unit circle, it cannot be contained in the open unit disc $\{|z|<1\}$. Hence
+\[
+\max_{z\in\overline{\Omega}} |z|\ \ge\ 1.
+\]
+Because $\overline{\Omega}$ is compact and $\Omega$ is open, the maximum of $|z|$ over $\overline{\Omega}$ is attained at some point
+\[
+w\in \partial\Omega \quad\text{with}\quad |w|\ge 1.
+\]
+Together with $0\in\partial\Omega$, this yields
+\[
+\operatorname{diam}(\partial\Omega)\ \ge\ |w-0|\ =\ |w|\ \ge\ 1.
+\]
+
+Note that $\partial \Omega \subset \{z: |f(z)|=1\}=\{(x,y): |f(x+iy)|^2-1=0\}$ is contained in a compact real algebraic curve; each compact connected component of a real algebraic curve is a finite union of real-analytic arcs, hence has finite length (in particular, it is rectifiable). Now, Lemma~\ref{lem:length-ge-2diam} gives
+\[
+\mathrm{length}(\partial\Omega)\ \ge\ 2\,\operatorname{diam}(\partial\Omega)\ \ge\ 2.
+\]
+Since $\Lambda(f)$ is the maximum of $\mathrm{length}(\partial\Omega)$ over all components of $\Omega(f)$, we conclude $\Lambda(f)\ge 2$.
+\end{proof}
+
+
+
+
+
+
+\section{Solution to Problem~\ref{prob:version1}}\label{sec:problem1}
+
+% \begin{lem}\label{lem:each-component-has-zero}
+% Every connected component $U$ of $\Omega(f)$ contains at least one zero of $f$.
+% In particular, $\Omega(f)$ has at most $n$ connected components.
+% \end{lem}
+
+% \begin{proof}
+% Assume for contradiction that $U\subset\Omega(f)$ contains no zero of $f$.
+% Then $g:=1/f$ is holomorphic on $U$.  On $U$ one has $|g|=|1/f|>1$, while for
+% every $\zeta\in\partial U$ one has $|f(\zeta)|=1$ (by definition of $\Omega(f)$),
+% hence $|g(\zeta)|=1$ on $\partial U$. This contradicts the maximum modulus
+% principle applied to $g$ on $U$.
+% \end{proof}
+
+\begin{lem}\label{lem:each-component-has-zero}
+Every connected component $U$ of $\Omega(f):=\{z\in\C:|f(z)|<1\}$ contains at least
+one zero of $f$. In particular, $\Omega(f)$ has at most $n$ connected components.
+\end{lem}
+
+\begin{proof}
+Since $f$ is a non-constant polynomial, $|f(z)|\to\infty$ as $|z|\to\infty$, hence
+$\Omega(f)$ (and thus each component $U$) is bounded.
+
+Assume for contradiction that a component $U$ contains no zero of $f$. Then
+$g:=1/f$ is holomorphic on $U$. Moreover, for every $\zeta\in\partial U$ we have
+$|f(\zeta)|=1$: indeed $|f|\le1$ on $\overline U$ by continuity, and if
+$|f(\zeta)|<1$ then $\zeta\in\Omega(f)$, so $\zeta$ would lie in the (open)
+component $U$, contradicting $\zeta\in\partial U$. Thus $|g|=1$ on $\partial U$,
+while $|g|>1$ on $U$.
+
+The harmonic function $u:=\log|g|$ satisfies $u>0$ on $U$ and $u=0$ on $\partial U$.
+By the maximum principle for harmonic functions on bounded domains, this is
+impossible unless $u\equiv 0$, a contradiction. Hence $U$ contains a zero of $f$.
+
+Finally, distinct components contain disjoint sets of zeros, so the number of
+components is at most the number of zeros of $f$, which is $\le n$.
+\end{proof}
+
+
+
+\begin{lem}\label{lem:diam-closure-boundary}
+If $U\subset\mathbb C$ is a bounded open set, then
+$\operatorname{diam}(\overline U)=\operatorname{diam}(\partial U)$.
+\end{lem}
+
+\begin{proof}
+Since $\overline U$ is compact, there exist $a,b\in\overline U$ with
+$|a-b|=\operatorname{diam}(\overline U)$. If, say, $a\in U$, then there exists
+$\varepsilon>0$ such that $B(a,\varepsilon)\subset U$. Moving $a$ a small amount
+in the direction away from $b$ produces a point $a'\in U$ with $|a'-b|>|a-b|$,
+contradicting maximality. Thus $a,b\in\partial U$, and
+$\operatorname{diam}(\overline U)\le \operatorname{diam}(\partial U)$.
+The reverse inequality is trivial.
+\end{proof}
+
+We are now ready to prove the following lower bound for $\inf_f \Lambda(f)$.
+\begin{thm}\label{thm:Lambda-lower-bound}$\inf_f \Lambda(f) \ge 2$.
+\end{thm}
+
+\begin{proof}
+ We split into two cases.
+
+\medskip
+\noindent\textbf{Case 1: $|f(0)|<1$.}
+Then $0\in\Omega(f)$. By Lemma~\ref{lem:each-component-has-zero}, let $U_0$ be the connected component of $\Omega(f)$ containing $0$.
+Let $r:=\max_k |z_k|\le 1$. Pommerenke \cite[Theorem~3]{Po61} implies that
+\[
+\operatorname{diam}(U_0)\ >\ 2-r^2\ \ge\ 1.
+\]
+By Lemma~\ref{lem:diam-closure-boundary},
+\[
+\operatorname{diam}(\partial U_0)=\operatorname{diam}(\overline{U_0})
+\ \ge\ \operatorname{diam}(U_0)\ >\ 1.
+\]By Lemma~\ref{lem:length-ge-2diam},
+\[
+\mathrm{length}(\partial {U_0})\ \ge\ 2\,\operatorname{diam}(\partial {U_0})\ >\ 2,
+\]
+and therefore $\Lambda(f)\ge \mathrm{length}(\partial {U_0})\ge 2$.
+
+\medskip
+\noindent\textbf{Case 2: $|f(0)|=1$.}
+Since $|f(0)|=\prod_{k=1}^n |z_k|$ and each $|z_k|\le 1$, we have $|z_k|=1$ for all $k$. Then we apply Theorem~\ref{thm:Lambda_ge_2_unitcircle} to conclude the proof of this case.
+
+\medskip
+In both cases we prove that $\Lambda(f)\ge 2$. Taking the infimum over all admissible $f$ gives
+$\inf_f \Lambda(f)\ge 2$.
+\end{proof}
+
+\begin{proof}[Solution to Problem~\ref{prob:version1}]By Theorem~\ref{thm:inf_upper_bound1} and Theorem~\ref{thm:Lambda-lower-bound}, we know that $\inf_f \Lambda(f) = 2$.\end{proof}
+
+
+
+
+
+
+\section{Towards Problem~\ref{prob:version2}}\label{sec:problem2_v1}
+
+Extensive numerical evidence strongly suggests that, for each fixed degree $n$,
+the polynomial $z^n-1$ minimises $\Lambda(f)$ among all monic polynomials of degree
+$n$ whose zeros lie in the closed unit disk. In this section we solve Problem~\ref{prob:version2} rigorously for the cases $n=1,2$, showing that in each of these
+degrees the infimum of $\Lambda_n(f)$ is indeed attained by $f(z)=z^n-1$ (up to
+rotation).
+
+\subsection{The infimum for $n=1$}
+\begin{thm}
+Among all monic linear polynomials $f(z)=z-z_1$ with $|z_1|\le 1$,
+\[
+\inf \Lambda_1(f)=2\pi.
+\]
+\end{thm}
+
+\begin{proof}
+We have $\Omega(f)=\{|z-z_1|<1\}$, a disk of radius $1$, so its (only) boundary component
+has length $2\pi$.
+\end{proof}
+
+\subsection{The infimum for $n=2$}
+
+We will use the following known fact from~\cite{Pommerenke59}.
+
+\begin{lem}[\cite{Pommerenke59}]\label{lem:pomm}
+Let $p$ be a monic polynomial and suppose $\Omega(p)=\{|p|<1\}$ is connected.
+Then the lemniscate $\{|p|=1\}$ is a single boundary curve, and
+\[
+\mathrm{length}(\{|p|=1\})\ge 2\pi.
+\]
+\end{lem}
+
+\begin{thm}
+Let $f(z)=(z-z_1)(z-z_2)$ with $|z_1|,|z_2|\le 1$. Then
+\[
+\Lambda_2(f)\ge \Lambda(z^2-1)=\frac{\sqrt2}{2}\,B \Big(\frac12,\frac14\Big).
+\]
+Moreover, equality holds if and only if $\{z_1,z_2\}=\{e^{i\theta},-e^{i\theta}\}$
+for some $\theta\in\mathbb R$.
+\end{thm}
+
+\begin{proof}
+Write
+\[
+m:=\frac{z_1+z_2}{2},\qquad d:=\frac{z_1-z_2}{2}.
+\]
+With the translation $w=z-m$, we have
+\[
+f(z)=(z-z_1)(z-z_2)=(w-d)(w+d)=w^2-d^2.
+\]
+Translation preserves boundary lengths of components, hence $\Lambda(f)=\Lambda(w^2-d^2)$.
+By a further rotation we may assume $d\ge 0$ is real. Since $|z_1-z_2|\le |z_1|+|z_2|\le 2$,
+we have $0\le d\le 1$.
+
+Thus it suffices to consider
+\[
+p_d(w):=w^2-d^2,\qquad 0\le d\le 1.
+\]
+
+\noindent\textit{Case $d<1$:} Put $u=w^2$. Then
+\[
+\Omega(p_d)=\{w:|w^2-d^2|<1\}=\{w:u=w^2\in D(d^2,1)\},
+\]
+where $D(d^2,1)=\{u:|u-d^2|<1\}$ is a disk. Since $d<1$, we have $0\in D(d^2,1)$.
+As $D(d^2,1)$ is convex, for any $u\in D(d^2,1)$ the segment $(1-t)u$ lies in $D(d^2,1)$.
+Thus for any $w\in\Omega(p_d)$ the path $w_t=\sqrt{1-t}\,w$ satisfies
+$w_t^2=(1-t)w^2\in D(d^2,1)$, hence $w_t\in\Omega(p_d)$ for all $t\in[0,1]$.
+Therefore $\Omega(p_d)$ is path-connected, hence connected. By Lemma~\ref{lem:pomm}, we know that
+\[
+\Lambda(p_d)=\mathrm{length}(\{|p_d|=1\})\ge 2\pi
+\qquad\text{for all } d<1.
+\]
+
+\noindent\textit{Case $d=1$:}
+When $d=1$, $p_1(w)=w^2-1$. By Proposition~\ref{prop:model_v1} with $n=2$, each component boundary has length
+\[
+L_2=\frac{\sqrt2}{2}\,B \Big(\frac12,\frac14\Big)\approx 3.708149<2\pi.\]
+
+
+
+Thus among all $d\in[0,1]$, the smallest possible value of $\Lambda(p_d)$ is attained at $d=1$ and equals $L_2$.
+Therefore, for all admissible quadratic $f$,
+\[
+\Lambda(f)\ge \Lambda(z^2-1),
+\]
+and equality forces $d=1$, i.e.\ $|z_1-z_2|=2$.
+Under the constraints $|z_1|,|z_2|\le 1$, this implies $|z_1|=|z_2|=1$ and $z_2=-z_1$.
+\end{proof}
+
+% \subsection{Numerical values for $L_n=\Lambda(z^n-1)$}
+% For convenience:
+% \[
+% L_n=\frac{2^{1/n}}{n}\,B\!\Big(\frac12,\frac1{2n}\Big).
+% \]
+% In particular,
+% \[
+% L_1=2\pi,\qquad
+% L_2\approx 3.708149,\qquad
+% L_3\approx 3.059908,\qquad
+% L_4\approx 2.767505.
+% \]
+
+
+
+
+
+
+
+
+
+
+
+\begin{thebibliography}{9}
+
+\bibitem{EP}
+T. F. Bloom, Erdős Problem \#1044, \url{https://www.erdosproblems.com/1044}, accessed 2026-01-04.
+
+
+\bibitem{EHP58}
+Erdős, P. and Herzog, F. and Piranian, G., Metric properties of polynomials. J. Analyse Math. (1958), 125--148.
+
+\bibitem{GhRa23}
+Ghosh, S.,  Ramachandran, K. (2023). Number of components of polynomial lemniscates: a problem of Erd\H{o}s, Herzog, and Piranian. arXiv preprint arXiv:2312.13673. \url{https://arxiv.org/abs/2312.13673}
+
+\bibitem{Pommerenke59}
+Ch. Pommerenke, On some problems by Erd\H {o}s, Herzog and Piranian, Michigan Math. J. 6 (1959), 221--225.
+
+
+\bibitem{Po61}
+Ch. Pommerenke, On metric properties of complex polynomials. Michigan Math. J. (1961), 97--115.
+
+
+\bibitem{Tao25}
+Tao, T. (2025). The maximal length of the Erd\H {o} s--Herzog--Piranian lemniscate length in high degree. arXiv preprint arXiv:2512.12455. \url{https://arxiv.org/abs/2512.12455}
+
+
+
+
+
+
+
+\end{thebibliography}
+
+
+\appendix
+
+
+
+
+
+
+\section{A possible approach to the infimum for $n=3$}\label{sec:problem2_v2}
+In this appendix we present an unfinished proof attempt to Problem~\ref{prob:version2} for the case $n=3$.
+The statements highlighted in \textcolor{red}{red} indicate the steps that we do not yet know how to justify.
+
+
+
+
+\begin{thm}
+Let \(f(z)=\prod_{k=1}^3 (z-z_k)\) with $|z_k|\le 1$. Then
+\[
+\Lambda_3(f) \ge \Lambda(z^3-1)
+= \frac{2^{1/3}}{3}\,B \left(\frac12,\frac16\right).
+\]
+\end{thm}
+
+\begin{proof}
+We begin with several elementary claims.
+% [Each component contains a zero]
+\begin{claim}\label{claim1}
+If $U$ is a connected component of $\Omega(f)$, then $U$ contains at least one zero of $f$.    
+\end{claim}
+\begin{proof}
+First note that $\Omega(f)=\{|f|<1\}$ is bounded: since $f$ is monic of degree $3$,
+we have $|f(z)|\to\infty$ as $|z|\to\infty$, hence $\{|f|<1\}$ is contained in a large disk.
+Thus each component $U$ is bounded. Moreover $\partial U\subset\{|f|=1\}$ implies $f\neq 0$
+on $\partial U$, so $1/f$ extends continuously to $\overline U$.
+
+
+If $U$ contained no zeros, then $1/f$ is holomorphic on $U$ and satisfies $|1/f|>1$ on $U$.
+On the other hand, $\partial U\subset\{|f|=1\}$ (by continuity), hence $|1/f|=1$ on $\partial U$.
+This contradicts the maximum modulus principle applied to $1/f$.     
+\end{proof}
+
+
+
+% % [Cauchy--length estimate]
+% \begin{claim}\label{claim2}
+% Let $\Gamma$ be a rectifiable closed curve and $w\notin \Gamma$.
+% If $\Ind(\Gamma,w)$ denotes the winding number of $\Gamma$ about $w$, then
+% \[
+% \int_\Gamma \frac{|dz|}{|z-w|}\ \ge\ 2\pi\,|\Ind(\Gamma,w)|.
+% \]
+% \end{claim}
+% \begin{proof}
+% By the Cauchy index formula,
+% $\displaystyle \int_\Gamma \frac{dz}{z-w}=2\pi i\,\Ind(\Gamma,w)$.
+% Taking absolute values and using the triangle inequality gives
+% $2\pi|\Ind(\Gamma,w)|
+% \le \int_\Gamma \left|\frac{dz}{z-w}\right|
+% = \int_\Gamma \frac{|dz|}{|z-w|}$.
+% \end{proof}
+% % [A radius bound on $\{|f|=1\}$]
+% \begin{claim}\label{claim3}
+% If $|z_k|\le 1$ and $|f(z)|=1$, then $|z|\le 2$.
+% \end{claim}
+% \begin{proof}
+% For each zero $u\in\{z_1,z_2,z_3\}$ we have $|z-u|\ge |z|-|u|\ge |z|-1$, hence
+% \[
+% 1=|f(z)|=\prod_{u}|z-u|\ \ge\ (|z|-1)^3.
+% \]
+% Thus $|z|-1\le 1$, i.e.\ $|z|\le 2$. \end{proof}
+% [A Vandermonde bound, with equality]
+\begin{claim}\label{claim4}
+For any $z_1,z_2,z_3\in\overline{\mathbb D}$,
+\[
+\prod_{1\le i<j\le 3} |z_i-z_j|\ \le\ 3\sqrt 3,
+\]
+with equality if and only if $|z_1|=|z_2|=|z_3|=1$ and $\{z_1,z_2,z_3\}$ is a rotated copy
+of $\{1,\omega,\omega^2\}$, where $\omega=e^{2\pi i/3}$.
+\end{claim}
+\begin{proof}
+Consider the Vandermonde matrix
+\[
+V=\begin{pmatrix}
+1&z_1&z_1^2\\
+1&z_2&z_2^2\\
+1&z_3&z_3^2
+\end{pmatrix}.
+\]
+Then $|\det V|=\prod_{i<j}|z_j-z_i|$. Let $r_k=(1,z_k,z_k^2)$ be the $k$th row.
+Since $|z_k|\le 1$,
+\[
+\|r_k\|_2^2 = 1+|z_k|^2+|z_k|^4\ \le\ 3,
+\qquad\text{so}\qquad \|r_k\|_2\le \sqrt 3.
+\]
+By Hadamard's inequality,
+\[
+|\det V|\ \le\ \prod_{k=1}^3 \|r_k\|_2\ \le\ (\sqrt 3)^3 = 3\sqrt 3.
+\]
+For equality, we must have $\|r_k\|_2=\sqrt 3$ for each $k$ (hence $|z_k|=1$),
+and the rows must be pairwise orthogonal. If $i\neq j$, orthogonality gives
+\[
+0=\langle r_i,r_j\rangle
+= 1+z_i\overline{z_j}+z_i^2\overline{z_j}^2
+= 1+t+t^2,\qquad t:=z_i\overline{z_j}\in\mathbb T,
+\]
+so $t\in\{\omega,\omega^2\}$. Thus $z_i/z_j\in\{\omega,\omega^2\}$ for all $i\neq j$,
+i.e.\ the points form a regular triangle on $|z|=1$. \end{proof}
+% [Critical values and discriminant]
+\begin{claim}\label{claim5}
+Let $\xi_1,\xi_2$ be the (possibly equal) critical points of $f$ (i.e.\ zeros of $f'$),
+and let
+\[
+\Delta(f):=\prod_{1\le i<j\le 3}(z_i-z_j)^2
+\]
+be the discriminant in terms of the roots. Then
+\[
+f(\xi_1)\,f(\xi_2)\ =\ -\frac{\Delta(f)}{27}.
+\]
+\end{claim}
+
+
+\begin{proof}
+We use the resultant $\Res(P,Q)$ of two polynomials $P,Q$.
+If $\deg P=n$ and $\deg Q=m$, with leading coefficients $a_n$ and $b_m$, and if
+$\{\alpha_i\}$ and $\{\beta_j\}$ are the roots of $P$ and $Q$ respectively (counted with multiplicity),
+then one has the standard product identities
+\[
+\Res(P,Q)=a_n^{\,m}\prod_{i=1}^n Q(\alpha_i)
+=b_m^{\,n}\prod_{j=1}^m P(\beta_j).
+\]Apply this with $P=f$ and $Q=f'$. Since $f$ is monic of degree $3$ and $\deg f'=2$, we get
+\begin{equation}\label{eq:res1}
+\Res(f,f')=\prod_{k=1}^3 f'(z_k).
+\end{equation}
+On the other hand, $f'(z_k)=\prod_{j\neq k}(z_k-z_j)$, hence
+\[
+\prod_{k=1}^3 f'(z_k)
+=\prod_{k=1}^3\prod_{j\neq k}(z_k-z_j)
+=\prod_{1\le i<j\le 3}(z_i-z_j)(z_j-z_i)
+= -\prod_{1\le i<j\le 3}(z_i-z_j)^2
+=-\Delta(f).
+\]
+Therefore $\Res(f,f')=-\Delta(f)$.
+
+Now use the second product identity for resultants. The leading coefficient of $f'$ is $3$, so
+\begin{equation}\label{eq:res2}
+\Res(f,f')=3^{\,3}\prod_{f'(\xi)=0} f(\xi)=27\,f(\xi_1)f(\xi_2),
+\end{equation}
+where the product runs over the roots of $f'$ counted with multiplicity.
+Combining $\Res(f,f')=-\Delta(f)$ with \eqref{eq:res2} yields
+\[
+27\,f(\xi_1)f(\xi_2)=-\Delta(f),
+\]
+as claimed.
+\end{proof}
+
+
+
+We now proceed by cases on the number $m$ of connected components of $\Omega(f)$.
+By Claim~\ref{claim1}, each component contains at least one zero of $f$, so $m\in\{1,2,3\}$.
+
+\medskip
+\noindent\textbf{Case 1: $m=1$ (connected).} By Lemma~\ref{lem:pomm}, we obtain $\Lambda(f)\ge 2\pi$.
+
+\medskip
+\noindent\textbf{Case 2: $m=2$ (two components).} \textcolor{red}{Numerical evidence suggests that in this case one always has \(\Lambda(f)\ge 3.06\), and moreover that the polynomial which minimizes \(\Lambda(f)\) should be \((z+1)^2(z-1)\). At present, however, I do not know how to prove this rigorously.}
+
+
+\medskip
+\noindent\textbf{Case 3: $m=3$ (three components).}
+Then each component contains exactly one zero, and all zeros are simple.
+Let $\xi_1,\xi_2$ be the critical points of $f$.
+By \cite[Lemma~2.5]{GhRa23}, we know that
+\begin{equation}\label{eq:crit-outside}
+|f(\xi_1)|\ge 1,\qquad |f(\xi_2)|\ge 1.
+\end{equation}Now by Claim~\ref{claim4} and the definition of $\Delta(f)$,
+\[
+|\Delta(f)|=\prod_{i<j}|z_i-z_j|^2\ \le\ (3\sqrt3)^2=27.
+\]
+By Claim~\ref{claim5},
+\[
+|f(\xi_1)f(\xi_2)|=\frac{|\Delta(f)|}{27}\ \le\ 1.
+\]
+Together with \eqref{eq:crit-outside}, this forces
+$|f(\xi_1)|=|f(\xi_2)|=1$ and $|\Delta(f)|=27$.
+Hence equality holds in Claim~\ref{claim4}, so the zeros are the vertices of a regular triangle on $|z|=1$.
+Therefore $f(z)=z^3-e^{i\theta}$ for some $\theta\in\mathbb R$. By Proposition~\ref{prop:model_v1}, clearly we have $\Lambda(f)=L_3\approx 3.05991$.
+
+\medskip
+Putting the cases together: in Cases 1 and 2 we have \textcolor{red}{$\Lambda(f)\ge 3.06$},
+while in Case 3 necessarily $\Lambda(f)=L_3$. Therefore, $\inf \Lambda(f)=L_3$, with equality exactly in the
+rotated $z^3-1$ family.
+\end{proof}
+
+
+
+
+
+\end{document}
+
